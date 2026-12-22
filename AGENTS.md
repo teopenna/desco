@@ -12,8 +12,7 @@
 
 - Subject line in the imperative mood, max 72 characters ("Fix login timeout", not "Fixed…").
 - Reference the issue in the body: `Refs #42`.
-- All commits must be signed. Never use `--no-gpg-sign`, `--no-verify`,
-  or `-c commit.gpgsign=false`. If signing or a hook fails, stop and report the error.
+- Never use `--no-verify`. If a hook fails, stop and report the error.
 
 ### Pull requests
 

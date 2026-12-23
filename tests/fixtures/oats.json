@@ -1,0 +1,34 @@
+{
+  "code": "3168930003632",
+  "errors": [],
+  "product": {
+    "allergens_tags": [
+      "en:gluten"
+    ],
+    "code": "3168930003632",
+    "ingredients_text": "100% oatmeal",
+    "labels_tags": [
+      "en:no-preservatives",
+      "en:source-of-fibre",
+      "en:100-natural",
+      "en:green-dot",
+      "en:high-fibres",
+      "en:lowers-cholesterol",
+      "en:no-added-sugar",
+      "en:nutriscore",
+      "en:nutriscore-grade-a",
+      "fr:triman"
+    ],
+    "product_name": "Quaker Oats",
+    "traces_tags": [
+      "en:gluten"
+    ]
+  },
+  "result": {
+    "id": "product_found",
+    "lc_name": "Product found",
+    "name": "Product found"
+  },
+  "status": "success",
+  "warnings": []
+}

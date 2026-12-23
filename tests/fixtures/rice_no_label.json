@@ -1,0 +1,23 @@
+{
+  "code": "3760341070472",
+  "errors": [],
+  "product": {
+    "allergens_tags": [],
+    "code": "3760341070472",
+    "ingredients_text": "Riz Basmati long grain",
+    "labels_tags": [
+      "en:nutriscore",
+      "en:nutriscore-grade-a",
+      "fr:triman"
+    ],
+    "product_name": "Taureau Ailé - Le Basmati du Penjab",
+    "traces_tags": []
+  },
+  "result": {
+    "id": "product_found",
+    "lc_name": "Product found",
+    "name": "Product found"
+  },
+  "status": "success",
+  "warnings": []
+}

@@ -1,0 +1,35 @@
+{
+  "code": "3560070393619",
+  "errors": [],
+  "product": {
+    "allergens_tags": [],
+    "code": "3560070393619",
+    "ingredients_text": "Riz basmati long grain de qualité supérieure issu de l'agriculture biologique. Peut contenir des traces de gluten, soja, sésame.",
+    "labels_tags": [
+      "en:organic",
+      "en:eu-agriculture",
+      "en:eu-organic",
+      "en:non-eu-agriculture",
+      "en:nutriscore",
+      "en:eu-non-eu-agriculture",
+      "en:fr-bio-01",
+      "en:it-bio-007",
+      "en:nutriscore-grade-a",
+      "en:nutriscore-grade-b",
+      "fr:ab-agriculture-biologique"
+    ],
+    "product_name": "Riz Basmati",
+    "traces_tags": [
+      "en:gluten",
+      "en:sesame-seeds",
+      "en:soybeans"
+    ]
+  },
+  "result": {
+    "id": "product_found",
+    "lc_name": "Product found",
+    "name": "Product found"
+  },
+  "status": "success",
+  "warnings": []
+}

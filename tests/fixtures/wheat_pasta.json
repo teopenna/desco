@@ -1,0 +1,33 @@
+{
+  "code": "8076800195057",
+  "errors": [],
+  "product": {
+    "allergens_tags": [
+      "en:gluten"
+    ],
+    "code": "8076800195057",
+    "ingredients_text": "DURUM WHEAT SEMOLINA PASTA",
+    "labels_tags": [
+      "en:vegetarian",
+      "en:halal",
+      "en:green-dot-india",
+      "en:halal-food-council-of-europe",
+      "en:halal-quality-control",
+      "en:made-in-italy",
+      "en:FSSAI"
+    ],
+    "product_name": "Spaghetti Nº5",
+    "traces_tags": [
+      "en:eggs",
+      "en:mustard",
+      "en:soybeans"
+    ]
+  },
+  "result": {
+    "id": "product_found",
+    "lc_name": "Product found",
+    "name": "Product found"
+  },
+  "status": "success",
+  "warnings": []
+}

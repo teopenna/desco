@@ -68,6 +68,7 @@ for domain in \
     "registry.npmjs.org" \
     "pypi.org" \
     "files.pythonhosted.org" \
+    "world.openfoodfacts.org" \
     "api.anthropic.com" \
     "api.openai.com" \
     "auth.openai.com" \

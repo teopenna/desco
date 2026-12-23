@@ -1,7 +1,8 @@
 #!/bin/sh
 # Adds the human co-author to commits made by the agent account.
 case "$(git var GIT_AUTHOR_IDENT)" in
-  *+teopenna-agent@users.noreply.github.com*) ;;
+  *"+desco-claude-agent[bot]@users.noreply.github.com"*) ;;
+  *"+desco-codex-agent[bot]@users.noreply.github.com"*) ;;
   *) exit 0 ;;
 esac
 

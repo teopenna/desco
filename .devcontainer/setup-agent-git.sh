@@ -51,3 +51,5 @@ fi
 if [ ! -r "$TOKEN_FILE" ]; then
     echo "warning: no token at $TOKEN_FILE; run mint-agent-token.sh ${AGENT_NAME:-<agent>} --loop on the host" >&2
 fi
+
+git -C /workspace config core.hooksPath .githooks

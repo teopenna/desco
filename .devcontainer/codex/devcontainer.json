@@ -53,7 +53,7 @@
     "POWERLEVEL9K_DISABLE_GITSTATUS": "true",
     "AGENT_NAME": "codex",
     "AGENT_APP_SLUG": "desco-codex-agent",
-    "AGENT_BOT_ID": "371938624"
+    "AGENT_BOT_ID": "372785113"
   },
   "remoteEnv": {
     "SSH_AUTH_SOCK": "",

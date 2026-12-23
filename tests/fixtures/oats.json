@@ -1,0 +1,27 @@
+{
+  "code": "8001120828958",
+  "errors": [],
+  "product": {
+    "allergens_tags": [],
+    "code": "8001120828958",
+    "ingredients_text": "Fiocchi di avena integrale",
+    "labels_tags": [
+      "en:organic",
+      "en:eu-organic",
+      "en:it-bio-009"
+    ],
+    "product_name": "Fiocchi d'avena integrale",
+    "traces_tags": [
+      "en:milk",
+      "en:nuts",
+      "en:soybeans"
+    ]
+  },
+  "result": {
+    "id": "product_found",
+    "lc_name": "Product found",
+    "name": "Product found"
+  },
+  "status": "success",
+  "warnings": []
+}

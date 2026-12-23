@@ -1,0 +1,29 @@
+{
+  "code": "8008343200660",
+  "errors": [],
+  "product": {
+    "allergens_tags": [
+      "en:gluten"
+    ],
+    "code": "8008343200660",
+    "ingredients_text": "Semola di grano duro.",
+    "labels_tags": [
+      "en:vegetarian",
+      "en:vegan",
+      "en:certified-by-veritas",
+      "en:eac",
+      "en:made-in-italy"
+    ],
+    "product_name": "Penne Rigate N°66",
+    "traces_tags": [
+      "en:soybeans"
+    ]
+  },
+  "result": {
+    "id": "product_found",
+    "lc_name": "Product found",
+    "name": "Product found"
+  },
+  "status": "success",
+  "warnings": []
+}

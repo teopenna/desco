@@ -1,0 +1,24 @@
+{
+  "code": "8001420002782",
+  "errors": [],
+  "product": {
+    "allergens_tags": [],
+    "code": "8001420002782",
+    "ingredients_text": "Riso Venere Integrale Parboiled",
+    "labels_tags": [
+      "en:green-dot"
+    ],
+    "product_name": "Nero venere",
+    "traces_tags": [
+      "en:gluten",
+      "en:soybeans"
+    ]
+  },
+  "result": {
+    "id": "product_found",
+    "lc_name": "Product found",
+    "name": "Product found"
+  },
+  "status": "success",
+  "warnings": []
+}

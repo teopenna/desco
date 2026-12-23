@@ -1,0 +1,28 @@
+{
+  "code": "8076809545457",
+  "errors": [],
+  "product": {
+    "allergens_tags": [
+      "en:none"
+    ],
+    "code": "8076809545457",
+    "ingredients_text": "Farina di mais bianco (60%), farina di mais giallo (29,5%), farina di riso integrale (10%), acqua, emulsionante: mono - e digliceridi degli acidi grassi.",
+    "labels_tags": [
+      "en:no-gluten",
+      "en:crossed-grain-trademark",
+      "en:made-in-italy",
+      "de:IT-110-003"
+    ],
+    "product_name": "Penne Rigate Senza Glutine",
+    "traces_tags": [
+      "en:none"
+    ]
+  },
+  "result": {
+    "id": "product_found",
+    "lc_name": "Product found",
+    "name": "Product found"
+  },
+  "status": "success",
+  "warnings": []
+}

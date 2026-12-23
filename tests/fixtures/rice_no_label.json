@@ -1,0 +1,21 @@
+{
+  "code": "8001860190513",
+  "errors": [],
+  "product": {
+    "allergens_tags": [],
+    "code": "8001860190513",
+    "ingredients_text": "Riso integrale",
+    "labels_tags": [
+      "en:green-dot"
+    ],
+    "product_name": "Riso integrale",
+    "traces_tags": []
+  },
+  "result": {
+    "id": "product_found",
+    "lc_name": "Product found",
+    "name": "Product found"
+  },
+  "status": "success",
+  "warnings": []
+}

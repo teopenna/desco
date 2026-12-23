@@ -22,6 +22,10 @@ uv run pytest
 uv run ruff check
 ```
 
+## Data
+
+Product data comes from [Open Food Facts](https://world.openfoodfacts.org). The database is available under the [Open Database License (ODbL)](https://opendatacommons.org/licenses/odbl/1-0/), its contents under the [Database Contents License (DbCL)](https://opendatacommons.org/licenses/dbcl/1-0/), and product images under [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/). The recorded responses in `tests/fixtures/` come from there too.
+
 ## Disclaimer
  
 Desco gives food information, not medical advice. Always check the label.

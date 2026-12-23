@@ -20,3 +20,19 @@ class Decision:
     reasons: list[str]
     product_name: str
     barcode: str  # Text, because barcodes can start with zero.
+
+
+@dataclass
+class Product:
+    """The Open Food Facts data the rules need, with tags kept as received.
+
+    Missing fields become an empty string or list.
+    """
+
+    barcode: str
+    name: str
+    ingredients_text: str
+    allergens_tags: list[str]
+    traces_tags: list[str]
+    labels_tags: list[str]
+    raw: dict  # The whole API response, for debugging.

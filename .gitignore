@@ -9,3 +9,9 @@ __pycache__/
 .pytest_cache/
 .ruff_cache/
 dist/
+
+# Software factory
+factory/jobs/
+factory/inbox/done/
+factory/retro-proposals.md
+.factory/

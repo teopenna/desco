@@ -1,0 +1,36 @@
+# The factory in Azure Pipelines (E6.4). Create a pipeline from this file. Each run is one pass of the service
+# (`serve.mjs --once`). Needs team.share on in factory/factory.config.json, the azure block with tracker.type and
+# codeHost.type "azure", and these pipeline variables (secret):
+#   FACTORY_AZURE_TOKEN  a service account's personal access token (Work Items read and write, Code read and write)
+#   ANTHROPIC_API_KEY    for the agent CLI
+# Allow the build service to contribute to the repository, and add an exclusive lock check if two runs must never overlap.
+trigger: none
+schedules:
+  - cron: '*/30 * * * *'
+    displayName: factory pass
+    branches:
+      include: [main]
+    always: true
+pool:
+  vmImage: ubuntu-latest
+jobs:
+  - job: pass
+    timeoutInMinutes: 300
+    variables:
+      FACTORY_INSTANCE: ci-azure
+    steps:
+      - checkout: self
+        fetchDepth: 0
+        persistCredentials: true
+      - task: NodeTool@0
+        inputs:
+          versionSpec: '22.x'
+      - script: npm install -g @anthropic-ai/claude-code
+      - script: |
+          git config --global user.name "factory"
+          git config --global user.email "factory@noreply.dev.azure.com"
+          git checkout -B "$(Build.SourceBranchName)" "origin/$(Build.SourceBranchName)"
+      - script: node factory/bin/serve.mjs --once
+        env:
+          FACTORY_AZURE_TOKEN: $(FACTORY_AZURE_TOKEN)
+          ANTHROPIC_API_KEY: $(ANTHROPIC_API_KEY)

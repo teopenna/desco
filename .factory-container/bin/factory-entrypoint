@@ -1,0 +1,11 @@
+#!/bin/sh
+# Clones the repository into its own volume, never the host checkout, then waits for `docker compose exec`.
+set -eu
+if [ ! -r /run/agent-token/token ]; then
+  echo "No token at /run/agent-token/token. On the host run: mint-agent-token.sh claude --loop" >&2
+  exit 1
+fi
+[ -d /work/repo/.git ] || git clone -q "https://github.com/${FACTORY_REPO}.git" /work/repo
+touch /tmp/ready
+echo "Factory container ready."
+exec sleep infinity

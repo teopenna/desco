@@ -1,27 +1,20 @@
 {
-  "code": "3168930003632",
+  "code": "8001120828958",
   "errors": [],
   "product": {
-    "allergens_tags": [
-      "en:gluten"
-    ],
-    "code": "3168930003632",
-    "ingredients_text": "100% oatmeal",
+    "allergens_tags": [],
+    "code": "8001120828958",
+    "ingredients_text": "Fiocchi di avena integrale",
     "labels_tags": [
-      "en:no-preservatives",
-      "en:source-of-fibre",
-      "en:100-natural",
-      "en:green-dot",
-      "en:high-fibres",
-      "en:lowers-cholesterol",
-      "en:no-added-sugar",
-      "en:nutriscore",
-      "en:nutriscore-grade-a",
-      "fr:triman"
+      "en:organic",
+      "en:eu-organic",
+      "en:it-bio-009"
     ],
-    "product_name": "Quaker Oats",
+    "product_name": "Fiocchi d'avena integrale",
     "traces_tags": [
-      "en:gluten"
+      "en:milk",
+      "en:nuts",
+      "en:soybeans"
     ]
   },
   "result": {

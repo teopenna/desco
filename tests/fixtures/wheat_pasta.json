@@ -1,25 +1,21 @@
 {
-  "code": "8076800195057",
+  "code": "8008343200660",
   "errors": [],
   "product": {
     "allergens_tags": [
       "en:gluten"
     ],
-    "code": "8076800195057",
-    "ingredients_text": "DURUM WHEAT SEMOLINA PASTA",
+    "code": "8008343200660",
+    "ingredients_text": "Semola di grano duro.",
     "labels_tags": [
       "en:vegetarian",
-      "en:halal",
-      "en:green-dot-india",
-      "en:halal-food-council-of-europe",
-      "en:halal-quality-control",
-      "en:made-in-italy",
-      "en:FSSAI"
+      "en:vegan",
+      "en:certified-by-veritas",
+      "en:eac",
+      "en:made-in-italy"
     ],
-    "product_name": "Spaghetti Nº5",
+    "product_name": "Penne Rigate N°66",
     "traces_tags": [
-      "en:eggs",
-      "en:mustard",
       "en:soybeans"
     ]
   },

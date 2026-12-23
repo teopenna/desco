@@ -56,38 +56,38 @@ def read_fixture(name):
         ),
         (
             "wheat_pasta",
-            "8076800195057",
-            "Spaghetti Nº5",
-            "DURUM WHEAT SEMOLINA",
+            "8008343200660",
+            "Penne Rigate N°66",
+            "Semola di grano duro",
             ["en:gluten"],
-            ["en:eggs", "en:mustard", "en:soybeans"],
+            ["en:soybeans"],
             False,
         ),
         (
             "gluten_traces",
-            "3560070393619",
-            "Riz Basmati",
-            "Riz basmati long grain",
+            "8001420002782",
+            "Nero venere",
+            "Riso Venere Integrale",
             [],
-            ["en:gluten", "en:sesame-seeds", "en:soybeans"],
+            ["en:gluten", "en:soybeans"],
             False,
         ),
         (
             "rice_no_label",
-            "3760341070472",
-            "Taureau Ailé - Le Basmati du Penjab",
-            "Riz Basmati long grain",
+            "8001860190513",
+            "Riso integrale",
+            "Riso integrale",
             [],
             [],
             False,
         ),
         (
             "oats",
-            "3168930003632",
-            "Quaker Oats",
-            "100% oatmeal",
-            ["en:gluten"],
-            ["en:gluten"],
+            "8001120828958",
+            "Fiocchi d'avena integrale",
+            "Fiocchi di avena integrale",
+            [],
+            ["en:milk", "en:nuts", "en:soybeans"],
             False,
         ),
     ],
@@ -118,11 +118,11 @@ def test_unknown_barcode_returns_none(fake_api):
 def test_sends_one_request_with_contact_and_fields(fake_api):
     requests = fake_api(read_fixture("oats"))
 
-    get_product("3168930003632")
+    get_product("8001120828958")
 
     [(request, timeout)] = requests
     assert request.full_url == (
-        "https://world.openfoodfacts.org/api/v3/product/3168930003632"
+        "https://world.openfoodfacts.org/api/v3/product/8001120828958"
         "?fields=code,product_name,ingredients_text,"
         "allergens_tags,traces_tags,labels_tags"
     )

@@ -12,6 +12,16 @@ The LLM reads and explains, deterministic rules decide. When the evidence isn't 
  
 Python, LangGraph and Azure.
  
+## Development
+
+Install [uv](https://docs.astral.sh/uv/), then set up the project and run the checks:
+
+```sh
+uv sync
+uv run pytest
+uv run ruff check
+```
+
 ## Disclaimer
  
 Desco gives food information, not medical advice. Always check the label.

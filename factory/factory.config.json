@@ -1,0 +1,181 @@
+{
+  "label": "factory",
+  "baseBranch": null,
+  "concurrency": 1,
+  "maxRounds": 3,
+  "maxBaseRounds": 3,
+  "maxGateFailures": 5,
+  "planReview": "high-pain",
+  "specReview": true,
+  "maxSpecRounds": 2,
+  "setup": ["uv sync --locked"],
+  "checks": [
+    {
+      "name": "ruff",
+      "cmd": "uv run --locked ruff check"
+    },
+    {
+      "name": "pytest",
+      "cmd": "uv run --locked pytest --junitxml=.factory/pytest-junit.xml",
+      "results": ".factory/pytest-junit.xml"
+    }
+  ],
+  "models": {
+    "intake": "fable",
+    "decompose": "opus",
+    "design": "opus",
+    "spec": "opus",
+    "grill": "opus",
+    "builder": "opus",
+    "approver": "opus",
+    "reviewer": {
+      "low": "sonnet",
+      "medium": "sonnet",
+      "high": "opus"
+    }
+  },
+  "approval": {
+    "autoMerge": false,
+    "mergeMethod": "squash",
+    "auditRate": 0.2,
+    "escalateRisk": [
+      "high"
+    ],
+    "escalatePaths": [
+      "**/migrations/**",
+      "**/billing/**",
+      "**/auth/**",
+      ".github/**",
+      "factory/**",
+      ".claude/**",
+      ".githooks/**",
+      ".devcontainer/**",
+      ".factory-container/**",
+      "AGENTS.md",
+      "CLAUDE.md"
+    ]
+  },
+  "slop": {
+    "mode": "fail",
+    "maxDiffLines": 800,
+    "maxNewFileLines": 500,
+    "ignorePaths": [],
+    "generated": [
+      "package-lock.json",
+      "pnpm-lock.yaml",
+      "yarn.lock",
+      "**/*.lock",
+      "**/*.snap",
+      "**/dist/**",
+      "**/*.min.*",
+      "bench/SCORECARD.md",
+      "bench/scorecard.json"
+    ]
+  },
+  "collect": {
+    "label": "factory:triage",
+    "autoQueue": false,
+    "maxPerRun": 5,
+    "sources": [
+      {
+        "type": "inbox",
+        "dir": "factory/inbox"
+      }
+    ]
+  },
+  "records": {
+    "enabled": false
+  },
+  "budget": {
+    "unit": "tokens",
+    "job": {
+      "default": {
+        "low": 4000000,
+        "medium": 8000000,
+        "high": 12000000
+      }
+    },
+    "instance": {
+      "day": 20000000,
+      "month": 150000000
+    },
+    "runs": {
+      "job": 25,
+      "day": 60
+    }
+  },
+  "skills": {
+    "autoInstall": false,
+    "installer": "npx -y skills add",
+    "optional": [
+      "review-architecture",
+      "review-performance",
+      "review-privacy",
+      "review-security",
+      "humanize-writing"
+    ],
+    "sources": [
+      {
+        "source": "addyosmani/agent-skills",
+        "claudePlugin": "agent-skills@addy-agent-skills",
+        "skills": [
+          "spec-driven-development",
+          "planning-and-task-breakdown",
+          "interview-me",
+          "doubt-driven-development",
+          "incremental-implementation",
+          "test-driven-development",
+          "source-driven-development",
+          "debugging-and-error-recovery",
+          "frontend-ui-engineering",
+          "git-workflow-and-versioning",
+          "code-review-and-quality",
+          "code-simplification",
+          "security-and-hardening",
+          "accessibility-engineering",
+          "browser-testing-with-devtools",
+          "shipping-and-launch",
+          "api-and-interface-design",
+          "documentation-and-adrs",
+          "performance-optimization",
+          "deprecation-and-migration",
+          "constraint-driven-development",
+          "observability-and-instrumentation",
+          "ci-cd-and-automation",
+          "context-engineering"
+        ]
+      },
+      {
+        "source": "mattpocock/skills",
+        "skills": [
+          "grilling",
+          "software-factory",
+          "tdd",
+          "codebase-design",
+          "domain-modeling",
+          "diagnosing-bugs",
+          "code-review",
+          "prototype",
+          "research",
+          "writing-for-agents"
+        ]
+      }
+    ]
+  },
+  "pricing": {},
+  "dashboard": {
+    "port": 4317
+  },
+  "memory": {
+    "maxLessonsInBrief": 12,
+    "promoteAfter": 3,
+    "sampleCleanJobs": 0.1,
+    "retroBatch": 10
+  },
+  "tracker": {
+    "commandPrefix": "/factory",
+    "trusted": [
+      "OWNER"
+    ]
+  }
+}

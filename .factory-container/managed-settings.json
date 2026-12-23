@@ -1,0 +1,11 @@
+{
+  "permissions": {
+    "disableBypassPermissionsMode": "disable",
+    "deny": [
+      "Read(//run/agent-token/**)",
+      "Bash(gh *)",
+      "Bash(git push *)",
+      "Bash(git-credential-agent-token *)"
+    ]
+  }
+}

@@ -1,0 +1,78 @@
+# Runs the Karkhana factory with no direct route to the internet.
+# `factory` holds the agents and sits only on an internal network.
+# `egress` is its single way out: a proxy that allows the hosts in egress/allowed-domains.txt.
+name: desco-factory
+
+services:
+  factory:
+    build: .
+    init: true
+    depends_on:
+      egress:
+        condition: service_healthy
+    networks: [inside]
+    # Hardening: no root, no capabilities, no privilege escalation, read-only image.
+    user: node
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    pids_limit: 1024
+    mem_limit: 4g
+    tmpfs:
+      - /tmp:exec,size=1g
+      - /home/node:exec,uid=1000,gid=1000,mode=0700,size=512m
+    volumes:
+      - work:/work
+      - claude:/home/node/.claude
+      - cache:/home/node/.cache
+      # The short-lived GitHub App token, refreshed on the host by mint-agent-token.sh.
+      # The directory is mounted, not the file, so a replaced token is seen at once.
+      - type: bind
+        source: ${FACTORY_TOKEN_DIR:-${HOME}/.agent-secrets/run/claude}
+        target: /run/agent-token
+        read_only: true
+        bind:
+          create_host_path: false
+    environment:
+      FACTORY_REPO: ${FACTORY_REPO:-teopenna/desco}
+      HTTPS_PROXY: http://egress:3128
+      HTTP_PROXY: http://egress:3128
+      NO_PROXY: localhost,127.0.0.1
+      GIT_AUTHOR_NAME: &name ${AGENT_APP_SLUG:-desco-claude-agent}[bot]
+      GIT_COMMITTER_NAME: *name
+      GIT_AUTHOR_EMAIL: &email ${AGENT_BOT_ID:-371938624}+${AGENT_APP_SLUG:-desco-claude-agent}[bot]@users.noreply.github.com
+      GIT_COMMITTER_EMAIL: *email
+      CLAUDE_CONFIG_DIR: /home/node/.claude
+      CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC: "1"
+      DISABLE_AUTOUPDATER: "1"
+    healthcheck:
+      # Healthy once the clone is done.
+      test: ["CMD", "test", "-f", "/tmp/ready"]
+      interval: 2s
+      retries: 60
+
+  egress:
+    build: ./egress
+    networks: [inside, outside]
+    user: proxy
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    read_only: true
+    tmpfs: [/tmp, /run, "/var/spool/squid:uid=13,gid=13"]
+    healthcheck:
+      test: ["CMD", "bash", "-c", "exec 3<>/dev/tcp/127.0.0.1/3128"]
+      interval: 2s
+      retries: 15
+
+networks:
+  inside:
+    internal: true
+    driver_opts:
+      # No address for the host on this network either (Docker 28 or newer).
+      com.docker.network.bridge.gateway_mode_ipv4: isolated
+  outside:
+
+volumes:
+  work:
+  claude:
+  cache:

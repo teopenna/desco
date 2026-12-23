@@ -1,0 +1,21 @@
+// The memory area's public interface: exactly the names factory/lib/core/memory.mts exported (#576). Callers import from core.mts, not from here.
+export { selectLessons } from './lesson-match.mts';
+export type { IdLesson, StoredLesson } from './lesson-match.mts';
+export { addLesson, editLesson, markSeen, norm } from './lessons.mts';
+export type { Lesson, LessonInput } from './lessons.mts';
+export { changePromotion, CHECK_KINDS, defersLessonTickets, lessonsToFile, lessonsToPromote, lessonsToRefresh, promotionOf, suggestCheckKind, waitingLessonsFor, within } from './promotion.mts';
+export type { CheckKind, Promotion } from './promotion.mts';
+export { retroBatch } from './retro.mts';
+export type { RetroBatch } from './retro.mts';
+export { archiveLessons, isArchived, unarchiveLesson } from './archive.mts';
+export type { ArchivedLesson, ArchiveResult } from './archive.mts';
+export { extendLessonSet, LESSON_SET_REASONS, lessonSet, readLessonSet } from './lesson-set.mts';
+export type { LessonSetFile, LessonSetProblem, LessonSetRead } from './lesson-set.mts';
+export { promotionTicket } from './promotion-ticket.mts';
+export type { PromotionTicket } from './promotion-ticket.mts';
+export { AGENT_LABEL, ATLAS_POINTER, charterLines, lessonLines, NOTE_ROLES, NOTES_POINTER, PROFILE_POINTER, waitingLines } from './brief-sections.mts';
+export { earlierLines, listedEarlierItems } from './earlier-items.mts';
+export type { EarlierItem, EarlierItems } from './earlier-items.mts';
+export { scopeLines } from './scope-lines.mts';
+export { lessonCarry } from './carry.mts';
+export type { LessonCarry } from './carry.mts';

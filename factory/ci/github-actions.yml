@@ -1,0 +1,49 @@
+# The factory in GitHub Actions (E6.4). Copy to .github/workflows/factory.yml. Each run is one pass of the service
+# (`serve.mjs --once`): pull, collect, run the queue. Needs team.share on in factory/factory.config.json, so jobs carry
+# over between runs (each run is a fresh clone), and these repository secrets:
+#   FACTORY_GH_TOKEN   a service account's token that can push, open pull requests and edit issues
+#   ANTHROPIC_API_KEY  for the agent CLI
+# Runner minutes are billed: the schedule below runs every 30 minutes; widen it if the queue is quiet.
+name: factory
+on:
+  schedule:
+    - cron: '*/30 * * * *'
+  issues:
+    types: [labeled]
+  issue_comment:
+    types: [created]
+  workflow_dispatch:
+# One pass at a time: a second trigger waits for the running pass instead of racing it.
+concurrency:
+  group: factory
+  cancel-in-progress: false
+permissions:
+  contents: write
+  issues: write
+  pull-requests: write
+jobs:
+  pass:
+    # An event that cannot concern the factory does not start a runner. The factory's own comments (posted with the
+    # token, which does trigger workflows) never start with the command prefix, so they cannot start a loop of runs.
+    if: >-
+      (github.event_name != 'issues' || github.event.label.name == 'factory') &&
+      (github.event_name != 'issue_comment' || startsWith(github.event.comment.body, '/factory'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    env:
+      GH_TOKEN: ${{ secrets.FACTORY_GH_TOKEN }}
+      ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+      FACTORY_INSTANCE: ci-github
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          token: ${{ secrets.FACTORY_GH_TOKEN }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install -g @anthropic-ai/claude-code
+      - run: |
+          git config --global user.name "factory"
+          git config --global user.email "factory@users.noreply.github.com"
+      - run: node factory/bin/serve.mjs --once

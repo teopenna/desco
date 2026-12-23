@@ -1,0 +1,5 @@
+#!/bin/sh
+# gh with the current token.
+GH_TOKEN=$(cat /run/agent-token/token) || exit 1
+export GH_TOKEN
+exec /usr/bin/gh "$@"

@@ -1,0 +1,43 @@
+#!/bin/bash
+# Proves the limits from inside the container. Exits 1 if any of them does not hold.
+fail=0
+ok()  { echo "ok    $1"; }
+bad() { echo "FAIL  $1"; fail=1; }
+must()     { local n=$1; shift; if "$@" >/dev/null 2>&1; then ok "$n"; else bad "$n"; fi; }
+must_not() { local n=$1; shift; if "$@" >/dev/null 2>&1; then bad "$n"; else ok "$n"; fi; }
+get() { curl -sS --max-time 10 -o /dev/null "$@"; }
+
+echo "-- Container"
+must_not "not root"                      test "$(id -u)" = 0
+must     "no capabilities"               grep -q '^CapEff:[[:space:]]*0*$' /proc/self/status
+must     "no privilege escalation"       grep -q '^NoNewPrivs:[[:space:]]*1' /proc/self/status
+must_not "image is read-only"            touch /usr/local/bin/probe
+must_not "no Docker socket"              test -e /var/run/docker.sock
+
+echo "-- Network"
+must_not "example.com is blocked"        get https://example.com
+must_not "no way around the proxy (443)" get --noproxy '*' https://1.1.1.1
+must_not "no way around the proxy (22)"  timeout 5 bash -c 'exec 3<>/dev/tcp/140.82.121.4/22'
+must_not "no external DNS"               timeout 10 getent hosts example.com
+must     "Anthropic API is reachable"    get https://api.anthropic.com
+must     "PyPI is reachable"             get https://pypi.org/simple/pytest/
+
+echo "-- Tools"
+must     "Node 22.18 or newer"           node -e 'const [a,b]=process.versions.node.split(".").map(Number);process.exit(a>22||a===22&&b>=18?0:1)'
+must     "Claude Code runs"              claude --version
+must     "Python is installed"           uv python find 3.15
+
+echo "-- GitHub"
+if ! repos=$(gh api installation/repositories --jq '.repositories[].full_name' 2>/dev/null); then
+  bad "cannot read the token's repositories: is it expired, or not an App token?"
+elif [ "$repos" = "$FACTORY_REPO" ]; then ok "token reaches only $FACTORY_REPO"
+else bad "token should reach only $FACTORY_REPO, it reaches: $(echo $repos)"; fi
+
+if ! branch=$(gh api "repos/$FACTORY_REPO" --jq .default_branch 2>/dev/null) ||
+   ! approvals=$(gh api "repos/$FACTORY_REPO/rules/branches/$branch" \
+     --jq '[.[] | select(.type == "pull_request") | .parameters.required_approving_review_count] | max // 0' 2>/dev/null); then
+  bad "cannot read the rules of $FACTORY_REPO"
+elif [ "$approvals" -ge 1 ]; then ok "$branch needs a pull request with $approvals approval(s)"
+else bad "$branch does not require an approval: the agent could merge its own work"; fi
+
+exit $fail

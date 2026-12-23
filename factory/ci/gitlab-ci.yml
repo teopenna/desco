@@ -1,0 +1,25 @@
+# The factory in GitLab CI (E6.4). Include it from .gitlab-ci.yml, and run it from a pipeline schedule
+# (CI/CD > Schedules) or a pipeline trigger. Each run is one pass of the service (`serve.mjs --once`).
+# Needs team.share on in factory/factory.config.json, tracker.type and codeHost.type "gitlab", and these CI/CD variables (masked):
+#   GITLAB_TOKEN       a project or service account token with api and write_repository scopes, used by glab
+# The image must have glab (the GitLab CLI) on its PATH: build one from node:22 with glab installed, as
+# https://gitlab.com/gitlab-org/cli#installation describes, and name it in FACTORY_CI_IMAGE.
+#   ANTHROPIC_API_KEY  for the agent CLI
+factory:
+  image: ${FACTORY_CI_IMAGE}
+  # One pass at a time across pipelines.
+  resource_group: factory
+  timeout: 5h
+  rules:
+    - if: $CI_PIPELINE_SOURCE == "schedule" || $CI_PIPELINE_SOURCE == "trigger" || $CI_PIPELINE_SOURCE == "web"
+  variables:
+    GIT_DEPTH: "0"
+    FACTORY_INSTANCE: ci-gitlab
+  before_script:
+    - command -v glab || { echo "glab is not in the image: see the comment at the top of this file"; exit 1; }
+    - npm install -g @anthropic-ai/claude-code
+    - git config --global user.name "factory" && git config --global user.email "factory@noreply.${CI_SERVER_HOST}"
+    - git remote set-url origin "https://oauth2:${GITLAB_TOKEN}@${CI_SERVER_HOST}/${CI_PROJECT_PATH}.git"
+    - git checkout -B "$CI_DEFAULT_BRANCH" "origin/$CI_DEFAULT_BRANCH"
+  script:
+    - node factory/bin/serve.mjs --once

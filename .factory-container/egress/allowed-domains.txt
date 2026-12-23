@@ -1,0 +1,12 @@
+# Claude Code: model requests and sign-in
+api.anthropic.com
+platform.claude.com
+claude.ai
+# GitHub: git and API
+github.com
+api.github.com
+# Python packages
+pypi.org
+files.pythonhosted.org
+# Desco's product data
+world.openfoodfacts.org

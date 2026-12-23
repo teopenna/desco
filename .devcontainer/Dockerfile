@@ -57,8 +57,15 @@ RUN ARCH=$(dpkg --print-architecture) && \
   sudo dpkg -i "git-delta_${GIT_DELTA_VERSION}_${ARCH}.deb" && \
   rm "git-delta_${GIT_DELTA_VERSION}_${ARCH}.deb"
 
+# Install uv from its official image
+COPY --from=ghcr.io/astral-sh/uv:0.14.0 /uv /uvx /usr/local/bin/
+
 # Set up non-root user
 USER node
+
+# Install Python at build time, so the running container does not download it
+ARG PYTHON_VERSION=3.15
+RUN uv python install ${PYTHON_VERSION}
 
 # Install global packages
 ENV NPM_CONFIG_PREFIX=/usr/local/share/npm-global
